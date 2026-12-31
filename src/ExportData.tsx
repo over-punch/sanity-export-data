@@ -339,13 +339,13 @@ export const ExportData: React.FC<ExportDataProps> = ({
               </Flex>
               <Grid columns={[2, 3, 4]} gap={2}>
                 {availableTypes.map(type => (
-                  <Checkbox
-                    key={type}
-                    checked={selectedTypes.includes(type)}
-                    onChange={() => toggleTypeSelection(type)}
-                  >
-                    {type}
-                  </Checkbox>
+                  <Flex key={type} as="label" align="center" gap={2}>
+                    <Checkbox
+                      checked={selectedTypes.includes(type)}
+                      onChange={() => toggleTypeSelection(type)}
+                    />
+                    <Text size={1}>{type}</Text>
+                  </Flex>
                 ))}
               </Grid>
             </Stack>
@@ -353,12 +353,13 @@ export const ExportData: React.FC<ExportDataProps> = ({
 
           {/* Custom Query Option */}
           <Stack space={2}>
-            <Checkbox
-              checked={useCustomQuery}
-              onChange={(event) => setUseCustomQuery(event.currentTarget.checked)}
-            >
-              Use custom GROQ query
-            </Checkbox>
+            <Flex as="label" align="center" gap={2}>
+              <Checkbox
+                checked={useCustomQuery}
+                onChange={(event) => setUseCustomQuery(event.currentTarget.checked)}
+              />
+              <Text size={1}>Use custom GROQ query</Text>
+            </Flex>
             
             {useCustomQuery && (
               <TextArea
@@ -430,12 +431,13 @@ export const ExportData: React.FC<ExportDataProps> = ({
 
           {/* Reference Options */}
           <Stack space={2}>
-            <Checkbox
-              checked={includeRefs}
-              onChange={(event) => setIncludeRefs(event.currentTarget.checked)}
-            >
-              Include referenced documents
-            </Checkbox>
+            <Flex as="label" align="center" gap={2}>
+              <Checkbox
+                checked={includeRefs}
+                onChange={(event) => setIncludeRefs(event.currentTarget.checked)}
+              />
+              <Text size={1}>Include referenced documents</Text>
+            </Flex>
             
             {includeRefs && (
               <Box paddingLeft={4}>

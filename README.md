@@ -4,7 +4,7 @@
 
 [![npm](https://img.shields.io/npm/v/@overpunch/sanity-export-data.svg)](https://www.npmjs.com/package/@overpunch/sanity-export-data)
 [![license](https://img.shields.io/npm/l/@overpunch/sanity-export-data.svg)](https://www.npmjs.com/package/@overpunch/sanity-export-data)
-[![Sanity Studio v3–v6](https://img.shields.io/badge/Sanity%20Studio-v3%20%E2%80%93%20v6-blue.svg)](https://www.sanity.io)
+[![Sanity Studio v6–v7](https://img.shields.io/badge/Sanity%20Studio-v6%20%E2%80%93%20v7-blue.svg)](https://www.sanity.io)
 
 `ExportData` is a single React component for Sanity Studio. An editor selects one or
 more document types (discovered from the dataset, or constrained by you), optionally
@@ -47,10 +47,10 @@ to hand around — it runs inside Studio with the signed-in user's session.
 npm install @overpunch/sanity-export-data
 ```
 
-The package ships an ESM bundle and declares peer dependencies on `sanity`,
-`@sanity/ui`, `@sanity/icons`, and `react` — all of which a Studio already has. **One
-build covers Sanity Studio v3 through v6**; see [Compatibility](#compatibility) for the
-exact ranges and why `@sanity/ui` is capped below v5.
+The package ships an ESM bundle and declares peer dependencies on `sanity`, `react`,
+and `react-dom` — all of which a Studio already has. **It supports Sanity Studio 6.27
+and later, including v7**, on Node.js 22.12 or later; see [Compatibility](#compatibility)
+for the exact ranges.
 
 ## Quick start
 
@@ -245,21 +245,22 @@ Filters are set in the panel; the props only seed their initial values:
 
 ## Compatibility
 
-**One build supports Sanity Studio v3, v4, v5 and v6.**
+**Supports Sanity Studio 6.27 and later, including v7.** Older Studios (v3 to 6.26)
+and React 18 stay on 2.x.
 
-| Peer | Declared range | Meaning |
-|---|---|---|
-| `sanity` | `>=3 <7` | Studio v3 through v6 |
-| `@sanity/ui` | `>=2 <5` | v2, v3, v4 — `<5` is **not** a mistake |
-| `@sanity/icons` | `>=2 <6` | v2 through v5 |
-| `react` | `^18.0.0 \|\| ^19.0.0` | React 18 or 19 |
+| Package | Declared as | Range | Meaning |
+|---|---|---|---|
+| `sanity` | peer | `^6.27.0 \|\| ^7.0.0` | Studio 6.27 and later, and v7 |
+| `react`, `react-dom` | peer | `^19.2.2` | What Studio v6 and v7 require |
+| `@sanity/ui` | dependency | `^4.4.16` | The v4 line Studio v6 and v7 ship |
+| `@sanity/icons` | dependency | `^5.4.1` | The v5 line Studio v6 and v7 ship |
 
-> **`@sanity/ui` is capped below v5 on purpose.** Studio v6 ships **`@sanity/ui` v4**,
-> not v5, so `>=2 <5` is the correct range for a v6 Studio.
+`@sanity/ui` and `@sanity/icons` are regular dependencies rather than peers. In a
+Studio they resolve to the Studio's own copies, so nothing extra is installed.
 
-### How one build spans four Studio majors
+### Why the UI goes through a compat layer
 
-Two upstream breaking changes make naive imports fail across these majors:
+Two upstream breaking changes make naive root imports fail:
 
 - **`@sanity/ui` v4** moved `Tooltip`, `Menu`, `MenuButton`, `MenuItem`, `Code`,
   `Popover`, `Autocomplete`, `Toast` and `useToast` out of the package root into
@@ -288,10 +289,14 @@ and is `undefined` at runtime.
 So this package **imports no `@sanity/ui` or `@sanity/icons` symbol directly**. Everything
 routes through
 [`@overpunch/sanity-ui-compat`](https://www.npmjs.com/package/@overpunch/sanity-ui-compat),
-which resolves the *installed* namespace at runtime. That indirection — not a
-version-matrix build — is what makes a single artifact work on v3 through v6. The compat
-layer is a normal `dependencies` entry and is **bundled into `dist`**, so there is
-nothing extra to install.
+which resolves the *installed* namespace at runtime. The compat layer is a normal
+`dependencies` entry and is **bundled into `dist`**, so there is nothing extra to
+install.
+
+> **The build needs `sanity-ui-compat` 0.1.5 or later.** From `@sanity/ui` 4.4.16, which
+> every Studio 6.27+ and v7 install resolves, the moved names are no longer `undefined`
+> but stand-ins that throw when used. 0.1.5 reads those stand-ins as absent, so the
+> fallbacks render instead.
 
 > **`Progress` is supplied by the compat layer, not by `@sanity/ui`.** The export
 > progress bar uses `Progress`, which **has never been exported by `@sanity/ui`**
@@ -301,10 +306,9 @@ nothing extra to install.
 
 ### Verification status
 
-v3–v6 support rests on the declared peer ranges, green builds, and use in **three
-in-house Liiift Studio Studios**. It has **not** been exercised broadly in a running
-Sanity 6 Studio beyond those. Treat v6 as supported-and-believed-good rather than
-extensively field-tested.
+v6 and v7 support was checked in running Studios on 6.27.0 and 7.1.0: type discovery,
+the required-fields filter, reverse references, custom GROQ, and both CSV and JSON
+downloads.
 
 ### TypeScript
 
@@ -370,7 +374,7 @@ npm run capture   # renders assets/*.mmd -> assets/*.svg via @mermaid-js/mermaid
 ## Part of the Liiift Sanity Tools suite
 
 One of a family of Sanity Studio utilities by [Liiift Studio](https://overpunch.ca), all
-sharing the same v3–v6 compat approach:
+sharing the same compat approach:
 
 | Package | Does |
 |---|---|

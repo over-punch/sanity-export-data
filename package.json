@@ -2,6 +2,7 @@
   "name": "@overpunch/sanity-export-data",
   "version": "2.0.2",
   "description": "Flexible data export utility for Sanity Studio — export any document types to CSV or JSON with optional reference population",
+  "type": "module",
   "main": "dist/index.js",
   "module": "dist/index.js",
   "exports": {
@@ -39,20 +40,22 @@
   },
   "homepage": "https://github.com/over-punch/sanity-export-data#readme",
   "peerDependencies": {
-    "@sanity/icons": ">=2 <6",
-    "@sanity/ui": ">=2 <5",
-    "react": "^18.0.0 || ^19.0.0",
-    "sanity": ">=3 <7"
+    "react": "^19.2.2",
+    "react-dom": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0"
   },
   "devDependencies": {
-    "@sanity/icons": "^5.2.1",
-    "@sanity/ui": "^4.0.5",
     "esbuild": "^0.25.0"
   },
   "publishConfig": {
     "access": "public"
   },
   "dependencies": {
-    "@overpunch/sanity-ui-compat": "^0.1.0"
+    "@overpunch/sanity-ui-compat": "^0.1.5",
+    "@sanity/icons": "^5.4.1",
+    "@sanity/ui": "^4.4.16"
+  },
+  "engines": {
+    "node": ">=22.12"
   }
 }
